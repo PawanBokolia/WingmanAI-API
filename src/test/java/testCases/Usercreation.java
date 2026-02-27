@@ -1,5 +1,7 @@
 package testCases;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -60,12 +62,27 @@ public class Usercreation {
 	}
 	
 
-	@Test(priority = 3)
+	@Test(priority=3)
 	public void usersList()
 	{
 		Response response = UserEndPoints.usersList(token);
 		response.then().log().all();
 		
+		//Creating JsonArray for getting the response 
+		JSONArray arr = new JSONArray(response.asString());
+		JSONObject object = null;
+		
+		for(int i=0; i<arr.length(); i++)
+		{
+			JSONObject obj = arr.getJSONObject(i);
+			
+			if(obj.getInt("id")==9)
+			{
+				object = obj;
+			}
+		}
+		
+		System.out.println(object);
 		Assert.assertEquals(response.getStatusCode(), 200);
 		
 	}
